@@ -35,33 +35,26 @@ export default function DashboardScreen() {
     );
 
 
-    const stepGoal = 10000;
-    const currentSteps = 8200;
+    const stepGoal = today.stepGoal;
+    const currentSteps = today.currentSteps;
     const stepProgress = Math.min((currentSteps / stepGoal) * 100, 100);
 
-    const calorieTarget = 2200;
-    const caloriesConsumed = 1850;
+    const calorieTarget = today.calorieTarget;
+    const caloriesConsumed = today.caloriesConsumed;
     const caloriesLeft = calorieTarget - caloriesConsumed;
     const calorieProgress = Math.min((caloriesConsumed / calorieTarget) * 100, 100);
 
-    const protein = { current: 145, target: 170 };
-    const carbs = { current: 120, target: 180 };
-    const fat = { current: 58, target: 70 };
+    const protein = today.protein;
+    const carbs = today.carbs;
+    const fat = today.fat;
 
-    const weightNow = 89;
-    const weeklyChange = -0.6;
-    const workoutSummary = {
-        title: 'Cardio + Full Body',
-        duration: '60 min',
-        details: '30 min treadmill + 5 exercises',
-    };
+    const weightNow = user.currentWeightKg;
+    const weeklyChange = -today.weeklyWeightChangeKg;
+    const workoutSummary = workout;
 
     const coachTip =
         'You are doing well. Hit your protein target tonight and add a short walk to close your step gap.';
 
-    const toggleChecklist = (key: keyof ChecklistState) => {
-        setChecklist((prev) => ({ ...prev, [key]: !prev[key] }));
-    };
 
     return (
         <SafeAreaView style={styles.safeArea}>
